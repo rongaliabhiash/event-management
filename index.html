@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>CampusConnect</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{--p:#4f46e5;--p2:#7c3aed;--bg:#f5f6fb;--c:#fff;--t:#1e1b3a;--m:#6b7280;--g:#10b981}
+*{box-sizing:border-box;margin:0;font-family:Segoe UI,Helvetica,Arial,sans-serif}
+body{background:var(--bg);color:var(--t)}
+nav{display:flex;align-items:center;justify-content:space-between;padding:14px 48px;background:#fff;box-shadow:0 1px 8px #0001;position:sticky;top:0}
+.logo{font-weight:800;font-size:22px;color:var(--p)}.logo span{color:var(--p2)}
+nav a{margin-left:26px;color:var(--t);text-decoration:none;font-weight:600;cursor:pointer;font-size:15px}
+nav a.on{color:var(--p)}
+.btn{background:linear-gradient(90deg,var(--p),var(--p2));color:#fff;border:0;padding:11px 22px;border-radius:10px;font-weight:700;cursor:pointer;font-size:15px}
+.btn.o{background:#fff;color:var(--p);border:2px solid var(--p)}
+.hero{padding:70px 48px;background:linear-gradient(120deg,#4f46e5,#7c3aed 60%,#db2777);color:#fff;display:flex;justify-content:space-between;align-items:center}
+.hero h1{font-size:46px;max-width:620px;line-height:1.15}.hero p{margin:16px 0 26px;max-width:520px;opacity:.92;font-size:18px}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.stat{background:#ffffff22;border-radius:14px;padding:18px 26px;text-align:center}.stat b{font-size:30px;display:block}
+.wrap{padding:34px 48px}h2{font-size:26px;margin-bottom:18px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.card{background:var(--c);border-radius:16px;overflow:hidden;box-shadow:0 2px 12px #0001}
+.card .img{height:120px;display:flex;align-items:center;justify-content:center;font-size:46px}
+.card .b{padding:16px 18px}.tag{font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;background:#eef2ff;color:var(--p)}
+.card h3{margin:10px 0 6px}.m{color:var(--m);font-size:14px;line-height:1.6}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
+.filters{display:flex;gap:12px;margin-bottom:22px}
+input,select{padding:11px 14px;border:1.5px solid #d6d9e6;border-radius:10px;font-size:15px;width:100%}
+.filters input{max-width:340px}.filters select{max-width:190px}
+.form{max-width:440px;margin:50px auto;background:#fff;padding:34px;border-radius:18px;box-shadow:0 4px 24px #0002}
+.form label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+.two{display:grid;grid-template-columns:1fr 2fr;gap:26px}
+.panel{background:#fff;border-radius:16px;padding:26px;box-shadow:0 2px 12px #0001}
+table{width:100%;border-collapse:collapse;font-size:14px}th{text-align:left;color:var(--m);padding:10px;border-bottom:2px solid #eef}td{padding:11px 10px;border-bottom:1px solid #eef}
+.ok{color:#065f46;background:#d1fae5;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}.pe{color:#92400e;background:#fef3c7;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:22px}.kp .panel b{font-size:30px;color:var(--p);display:block}
+.bars{display:flex;align-items:flex-end;gap:14px;height:150px;margin-top:10px}.bars div{flex:1;background:linear-gradient(var(--p2),var(--p));border-radius:8px 8px 0 0;text-align:center;color:#fff;font-size:12px;padding-top:4px}
+.toast{background:#d1fae5;color:#065f46;padding:12px 16px;border-radius:10px;font-weight:600;margin-top:14px;display:none}
+.hide{display:none}
+</style></head><body>
+<nav><div class="logo">Campus<span>Connect</span></div><div>
+<a data-v="home">Home</a><a data-v="events">Events</a><a data-v="detail">Register</a><a data-v="dash">Admin Dashboard</a><a data-v="login"><button class="btn" style="padding:8px 18px">Login</button></a></div></nav>
+
+<main id="home"><section class="hero"><div><h1>One place for every club, event &amp; campus moment</h1><p>Discover events, register in seconds, get instant e-tickets and reminders. Organizers manage everything from one dashboard.</p><button class="btn" style="background:#fff;color:#4f46e5" data-go="events">Browse Events</button> <button class="btn o" style="background:transparent;color:#fff;border-color:#fff" data-go="login">Organizer Login</button></div>
+<div class="stats"><div class="stat"><b>128</b>Events</div><div class="stat"><b>34</b>Clubs</div><div class="stat"><b>5,420</b>Students</div><div class="stat"><b>98%</b>Check-in Rate</div></div></section>
+<div class="wrap"><h2>Upcoming Events</h2><div class="grid" id="g1"></div></div></main>
+
+<main id="events" class="hide"><div class="wrap"><h2>All Events</h2><div class="filters"><input placeholder="Search events or clubs..."><select><option>All Categories</option><option>Technical</option><option>Cultural</option><option>Sports</option></select><select><option>Any Date</option><option>This Week</option><option>This Month</option></select></div><div class="grid" id="g2"></div></div></main>
+
+<main id="detail" class="hide"><div class="wrap two"><div class="panel"><div class="card img" style="height:160px;font-size:70px;display:flex;align-items:center;justify-content:center;background:#eef2ff;border-radius:14px">💻</div><span class="tag" style="display:inline-block;margin-top:16px">Technical</span><h2 style="margin:10px 0">CodeSprint 2026 – Hackathon</h2><p class="m">📅 12 Dec 2026, 09:00 AM<br>📍 Main Auditorium, Block A<br>👥 Organized by Coding Club<br>🎟 Seats left: 46 / 200</p><p class="m" style="margin-top:12px">A 24-hour inter-department hackathon with mentors, prizes worth ₹50,000 and certificates for all participants.</p></div>
+<div class="panel"><h2>Register for this event</h2><label class="m">Full Name</label><input value="Vidhya"><label class="m" style="display:block;margin-top:12px">Registration No.</label><input value="261FA18958"><label class="m" style="display:block;margin-top:12px">Email</label><input value="vidhya@student.edu"><label class="m" style="display:block;margin-top:12px">Department</label><select><option>Computer Science</option></select><br><br><button class="btn" id="reg" style="width:100%">Confirm Registration</button><div class="toast" id="t">✅ Registered! E-ticket TKT-2026-0457 sent to your email. QR code generated.</div></div></div></main>
+
+<main id="login" class="hide"><div class="form"><h2 style="text-align:center">Welcome back</h2><p class="m" style="text-align:center">Login to Campus<b>Connect</b></p><label>Role</label><select><option>Student</option><option>Organizer</option><option>Admin</option></select><label>Email / Reg. No.</label><input value="261FA18958"><label>Password</label><input type="password" value="password123"><br><br><button class="btn" style="width:100%" data-go="dash">Login</button><p class="m" style="text-align:center;margin-top:14px">New here? <b style="color:#4f46e5">Create account</b></p></div></main>
+
+<main id="dash" class="hide"><div class="wrap"><h2>Organizer Dashboard</h2><div class="kp"><div class="panel"><b>12</b><span class="m">Active Events</span></div><div class="panel"><b>1,284</b><span class="m">Registrations</span></div><div class="panel"><b>86%</b><span class="m">Seats Filled</span></div><div class="panel"><b>3</b><span class="m">Pending Approvals</span></div></div>
+<div class="two" style="grid-template-columns:2fr 1fr"><div class="panel"><h3>Recent Registrations</h3><table><tr><th>Student</th><th>Reg. No</th><th>Event</th><th>Status</th></tr><tr><td>Vidhya</td><td>261FA18958</td><td>CodeSprint 2026</td><td><span class="ok">Confirmed</span></td></tr><tr><td>Arjun K</td><td>261FA18102</td><td>Cultural Fest</td><td><span class="ok">Confirmed</span></td></tr><tr><td>Meena R</td><td>261FA18344</td><td>Robo Wars</td><td><span class="pe">Pending</span></td></tr><tr><td>Sanjay P</td><td>261FA18517</td><td>CodeSprint 2026</td><td><span class="ok">Confirmed</span></td></tr><tr><td>Divya S</td><td>261FA18761</td><td>Photography Walk</td><td><span class="pe">Pending</span></td></tr></table></div>
+<div class="panel"><h3>Registrations per Event</h3><div class="bars"><div style="height:90%">CS</div><div style="height:65%">CF</div><div style="height:50%">RW</div><div style="height:35%">PW</div><div style="height:75%">QZ</div></div><br><button class="btn" style="width:100%">Export Report (CSV)</button></div></div></div></main>
+<script>
+const ev=[["💻","Technical","CodeSprint 2026","12 Dec · Auditorium · Coding Club","#eef2ff"],["🎭","Cultural","Kalotsav Cultural Fest","15 Dec · Open Stage · Arts Club","#fdf2f8"],["🤖","Technical","Robo Wars","18 Dec · Workshop Hall · Robotics","#ecfeff"],["🏏","Sports","Inter-Dept Cricket Cup","20 Dec · Main Ground · Sports Club","#ecfdf5"],["📷","Cultural","Photography Walk","22 Dec · Campus Lake · Photo Club","#fffbeb"],["🧠","Technical","AI Quiz Night","24 Dec · Seminar Hall · AI Club","#f5f3ff"]];
+const card=e=>`<div class="card"><div class="img" style="background:${e[4]}">${e[0]}</div><div class="b"><span class="tag">${e[1]}</span><h3>${e[2]}</h3><p class="m">${e[3]}</p><div class="row"><span class="m">🎟 Open</span><button class="btn" data-go="detail" style="padding:8px 16px">Register</button></div></div></div>`;
+g1.innerHTML=ev.slice(0,3).map(card).join('');g2.innerHTML=ev.map(card).join('');
+function go(v){document.querySelectorAll('main').forEach(m=>m.classList.toggle('hide',m.id!=v));document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.v==v));scrollTo(0,0)}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-go],[data-v]');if(t)go(t.dataset.go||t.dataset.v)});
+reg.onclick=()=>t.style.display='block';go(location.hash.slice(1)||'home');
+</script></body></html>
